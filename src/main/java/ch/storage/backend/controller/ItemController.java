@@ -21,12 +21,14 @@ public class ItemController {
     public Page<Item> all(Pageable pageable) {
         return service.findAll(pageable);
     }
+
     @GetMapping("/{id}")
     public ResponseEntity<Item> one(@PathVariable Long id) {
         return service.findById(id)
                 .map(ResponseEntity::ok)
                 .orElse(ResponseEntity.notFound().build());
     }
+
     @PostMapping
     public ResponseEntity<Item> create(@RequestBody Item item) {
         if (service.existsByName(item.getName())) {
@@ -46,6 +48,7 @@ public class ItemController {
                 })
                 .orElse(ResponseEntity.notFound().build());
     }
+
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         if (service.existsById(id)) {
