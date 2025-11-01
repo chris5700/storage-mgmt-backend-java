@@ -2,8 +2,12 @@ package ch.storage.backend.controller;
 
 import ch.storage.backend.model.Item;
 import ch.storage.backend.service.ItemService;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.SortDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -18,7 +22,12 @@ public class ItemController {
     }
 
     @GetMapping
-    public Page<Item> all(Pageable pageable) {
+    public Page<Item> all(
+            @ParameterObject
+            @PageableDefault(size = 20)
+            @SortDefault.SortDefaults({
+                    @SortDefault(sort = "date", direction = Sort.Direction.ASC)
+            }) Pageable pageable) {
         return service.findAll(pageable);
     }
 

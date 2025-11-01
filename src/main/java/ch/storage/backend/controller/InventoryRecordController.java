@@ -4,8 +4,12 @@ import ch.storage.backend.controller.dto.InventoryRecordRequest;
 import ch.storage.backend.model.InventoryRecord;
 import ch.storage.backend.service.InventoryRecordService;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
+import org.springframework.data.web.PageableDefault;
+import org.springframework.data.web.SortDefault;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
@@ -22,7 +26,11 @@ public class InventoryRecordController {
     }
 
     @GetMapping
-    public Page<InventoryRecord> list(@PathVariable Long itemId, Pageable pageable) {
+    public Page<InventoryRecord> list(@PathVariable Long itemId, @ParameterObject
+    @PageableDefault(size = 20)
+    @SortDefault.SortDefaults({
+            @SortDefault(sort = "name", direction = Sort.Direction.ASC)
+    }) Pageable pageable) {
         return service.findByItem(itemId, pageable);
     }
 
