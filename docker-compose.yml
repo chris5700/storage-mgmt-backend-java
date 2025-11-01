@@ -1,4 +1,3 @@
-version: "3.9"
 services:
   app:
     image: storage-management:0.0.1-SNAPSHOT
